@@ -54,10 +54,10 @@ jobs:
           set -euxo pipefail
           mkdir -p artifacts
           # package the binary as tar.gz; keep filename with target and tag
-          cp dist/kimi artifacts/kimi
-          FILENAME="kimi-${TAG}-${{ matrix.target }}.tar.gz"
-          tar -C artifacts -czf "artifacts/${FILENAME}" kimi
-          rm -f artifacts/kimi
+          cp dist/giga artifacts/giga
+          FILENAME="giga-${TAG}-${{ matrix.target }}.tar.gz"
+          tar -C artifacts -czf "artifacts/${FILENAME}" giga
+          rm -f artifacts/giga
           echo "Built artifact: artifacts/${FILENAME}"
 
       - name: Upload artifact
@@ -65,7 +65,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         with:
-          name: kimi-${TAG}-${{ matrix.target }}
+          name: giga-${TAG}-${{ matrix.target }}
           path: artifacts/*.tar.gz
           if-no-files-found: error
           retention-days: 7

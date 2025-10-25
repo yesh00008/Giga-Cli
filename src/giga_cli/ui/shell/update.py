@@ -16,7 +16,7 @@ from giga_cli.ui.shell.console import console
 from giga_cli.utils.aiohttp import new_client_session
 from giga_cli.utils.logging import logger
 
-BASE_URL = "https://cdn.kimi.com/binaries/kimi-cli"
+BASE_URL = "https://cdn.giga.com/binaries/giga-cli"
 LATEST_VERSION_URL = f"{BASE_URL}/latest"
 INSTALL_DIR = Path.home() / ".local" / "bin"
 
@@ -131,10 +131,10 @@ async def _do_update(*, print: bool, check_only: bool) -> UpdateResult:
         )
         _print(f"Updating from {current_version} to {latest_version}...")
 
-        filename = f"kimi-{latest_version}-{target}.tar.gz"
+        filename = f"giga-{latest_version}-{target}.tar.gz"
         download_url = f"{BASE_URL}/{latest_version}/{filename}"
 
-        with tempfile.TemporaryDirectory(prefix="kimi-cli-") as tmpdir:
+        with tempfile.TemporaryDirectory(prefix="giga-cli-") as tmpdir:
             tar_path = os.path.join(tmpdir, filename)
 
             logger.info("Downloading from {download_url}...", download_url=download_url)
@@ -194,7 +194,7 @@ async def _do_update(*, print: bool, check_only: bool) -> UpdateResult:
                 return UpdateResult.FAILED
 
     _print("[green]Updated successfully![/green]")
-    _print("[yellow]Restart Kimi CLI to use the new version.[/yellow]")
+    _print("[yellow]Restart Giga CLI to use the new version.[/yellow]")
     return UpdateResult.UPDATED
 
 

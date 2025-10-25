@@ -11,7 +11,7 @@ from giga_cli.utils.logging import logger
 
 
 def get_metadata_file() -> Path:
-    return get_share_dir() / "kimi.json"
+    return get_share_dir() / "giga.json"
 
 
 class WorkDirMeta(BaseModel):
@@ -31,7 +31,7 @@ class WorkDirMeta(BaseModel):
 
 
 class Metadata(BaseModel):
-    """Kimi metadata structure."""
+    """Giga metadata structure."""
 
     work_dirs: list[WorkDirMeta] = Field(default_factory=list, description="Work directory list")
 

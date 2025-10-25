@@ -9,10 +9,10 @@ from giga_cli.agent import DEFAULT_AGENT_FILE, AgentGlobals, load_agent
 def test_default_agent(agent_globals: AgentGlobals):
     agent = load_agent(DEFAULT_AGENT_FILE, agent_globals)
     assert agent.system_prompt.replace(
-        f"{agent_globals.builtin_args.KIMI_WORK_DIR}", "/path/to/work/dir"
+        f"{agent_globals.builtin_args.GIGA_WORK_DIR}", "/path/to/work/dir"
     ) == snapshot(
         """\
-You are Kimi CLI. You are an interactive CLI agent specializing in software engineering tasks. Your primary goal is to help users safely and efficiently, adhering strictly to the following instructions and utilizing your available tools.
+You are Giga CLI. You are an interactive CLI agent specializing in software engineering tasks. Your primary goal is to help users safely and efficiently, adhering strictly to the following instructions and utilizing your available tools.
 
 
 

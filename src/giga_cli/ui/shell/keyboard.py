@@ -29,7 +29,7 @@ async def listen_for_keyboard() -> AsyncGenerator[KeyEvent]:
     listener = threading.Thread(
         target=_listen_for_keyboard_thread,
         args=(cancel_event, emit),
-        name="kimi-cli-keyboard-listener",
+        name="giga-cli-keyboard-listener",
         daemon=True,
     )
     listener.start()

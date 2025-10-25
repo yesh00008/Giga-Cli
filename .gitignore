@@ -17,5 +17,5 @@ wheels/
 uv.toml
 
 # Build dependencies
-src/kimi_cli/deps/bin
-src/kimi_cli/deps/tmp
+src/giga_cli/deps/bin
+src/giga_cli/deps/tmp

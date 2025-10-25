@@ -82,7 +82,7 @@ class _ApprovalRequestDisplay:
         self.options = [
             ("Approve", ApprovalResponse.APPROVE),
             ("Approve for this session", ApprovalResponse.APPROVE_FOR_SESSION),
-            ("Reject, tell Kimi CLI what to do instead", ApprovalResponse.REJECT),
+            ("Reject, tell Giga CLI what to do instead", ApprovalResponse.REJECT),
         ]
         self.selected_index = 0
 

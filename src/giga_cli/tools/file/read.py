@@ -49,7 +49,7 @@ class ReadFile(CallableTool2[Params]):
 
     def __init__(self, builtin_args: BuiltinSystemPromptArgs, **kwargs):
         super().__init__(**kwargs)
-        self._work_dir = builtin_args.KIMI_WORK_DIR
+        self._work_dir = builtin_args.GIGA_WORK_DIR
 
     @override
     async def __call__(self, params: Params) -> ToolReturnType:

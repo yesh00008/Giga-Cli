@@ -141,7 +141,7 @@ def _format_message(msg: Message, index: int) -> Panel:
     )
 
 
-@meta_command(kimi_soul_only=True)
+@meta_command(giga_soul_only=True)
 def debug(app: "ShellApp", args: list[str]):
     """Debug the context"""
     assert isinstance(app.soul, GigaSoul)

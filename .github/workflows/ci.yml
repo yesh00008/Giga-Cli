@@ -49,13 +49,13 @@ jobs:
         run: make build
 
       - name: Smoke test binary --help
-        run: ./dist/kimi --help
+        run: ./dist/giga --help
 
       - name: Upload binary artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: kimi-${{ matrix.target }}
-          path: dist/kimi
+          name: giga-${{ matrix.target }}
+          path: dist/giga
           if-no-files-found: error
           retention-days: 7

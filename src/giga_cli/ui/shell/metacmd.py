@@ -38,8 +38,8 @@ class MetaCommand(NamedTuple):
     description: str
     func: MetaCmdFunc
     aliases: list[str]
-    kimi_soul_only: bool
-    # TODO: actually kimi_soul_only meta commands should be defined in GigaSoul
+    giga_soul_only: bool
+    # TODO: actually giga_soul_only meta commands should be defined in GigaSoul
 
     def slash_name(self):
         """/name (aliases)"""
@@ -72,7 +72,7 @@ def meta_command(
     *,
     name: str | None = None,
     aliases: Sequence[str] | None = None,
-    kimi_soul_only: bool = False,
+    giga_soul_only: bool = False,
 ) -> Callable[[MetaCmdFunc], MetaCmdFunc]: ...
 
 
@@ -81,7 +81,7 @@ def meta_command(
     *,
     name: str | None = None,
     aliases: Sequence[str] | None = None,
-    kimi_soul_only: bool = False,
+    giga_soul_only: bool = False,
 ) -> (
     MetaCmdFunc
     | Callable[
@@ -112,7 +112,7 @@ def meta_command(
             description=(f.__doc__ or "").strip(),
             func=f,
             aliases=alias_list,
-            kimi_soul_only=kimi_soul_only,
+            giga_soul_only=giga_soul_only,
         )
 
         # Register primary command
@@ -142,7 +142,7 @@ _HELP_MESSAGE_FMT = """
 [grey50]▌ Help! You know I need someone. Help![/grey50]
 [grey50]▌ ― The Beatles, [italic]Help![/italic][/grey50]
 
-Sure, Kimi CLI is ready to help!
+Sure, Giga CLI is ready to help!
 Just send me messages and I will help you get things done!
 
 Meta commands are also available:
@@ -162,7 +162,7 @@ def help(app: "ShellApp", args: list[str]):
                     for command in get_meta_commands()
                 )
             ).strip(),
-            title="Kimi CLI Help",
+            title="Giga CLI Help",
             border_style="wheat4",
             expand=False,
             padding=(1, 2),
@@ -175,7 +175,7 @@ def version(app: "ShellApp", args: list[str]):
     """Show version information"""
     from giga_cli import __version__
 
-    console.print(f"kimi, version {__version__}")
+    console.print(f"giga, version {__version__}")
 
 
 @meta_command(name="release-notes")
@@ -188,15 +188,15 @@ def release_notes(app: "ShellApp", args: list[str]):
 
 @meta_command
 def feedback(app: "ShellApp", args: list[str]):
-    """Submit feedback to make Kimi CLI better"""
+    """Submit feedback to make Giga CLI better"""
 
-    ISSUE_URL = "https://github.com/MoonshotAI/kimi-cli/issues"
+    ISSUE_URL = "https://github.com/MoonshotAI/giga-cli/issues"
     if webbrowser.open(ISSUE_URL):
         return
     console.print(f"Please submit feedback at [underline]{ISSUE_URL}[/underline].")
 
 
-@meta_command(kimi_soul_only=True)
+@meta_command(giga_soul_only=True)
 async def init(app: "ShellApp", args: list[str]):
     """Analyze the codebase and generate an `AGENTS.md` file"""
     assert isinstance(app.soul, GigaSoul)
@@ -223,7 +223,7 @@ async def init(app: "ShellApp", args: list[str]):
             console.print("[red]Failed to analyze the codebase.[/red]")
 
     app.soul = soul_bak
-    agents_md = load_agents_md(soul_bak._agent_globals.builtin_args.KIMI_WORK_DIR)
+    agents_md = load_agents_md(soul_bak._agent_globals.builtin_args.GIGA_WORK_DIR)
     system_message = system(
         "The user just ran `/init` meta command. "
         "The system has analyzed the codebase and generated an `AGENTS.md` file. "
@@ -232,7 +232,7 @@ async def init(app: "ShellApp", args: list[str]):
     await app.soul._context.append_message(Message(role="user", content=[system_message]))
 
 
-@meta_command(aliases=["reset"], kimi_soul_only=True)
+@meta_command(aliases=["reset"], giga_soul_only=True)
 async def clear(app: "ShellApp", args: list[str]):
     """Clear the context"""
     assert isinstance(app.soul, GigaSoul)
@@ -245,7 +245,7 @@ async def clear(app: "ShellApp", args: list[str]):
     console.print("[green]✓[/green] Context has been cleared.")
 
 
-@meta_command(kimi_soul_only=True)
+@meta_command(giga_soul_only=True)
 async def compact(app: "ShellApp", args: list[str]):
     """Compact the context"""
     assert isinstance(app.soul, GigaSoul)

@@ -46,13 +46,13 @@ class SubagentSpec(BaseModel):
 class BuiltinSystemPromptArgs(NamedTuple):
     """Builtin system prompt arguments."""
 
-    KIMI_NOW: str
+    GIGA_NOW: str
     """The current datetime."""
-    KIMI_WORK_DIR: Path
+    GIGA_WORK_DIR: Path
     """The current working directory."""
-    KIMI_WORK_DIR_LS: str
+    GIGA_WORK_DIR_LS: str
     """The directory listing of current working directory."""
-    KIMI_AGENTS_MD: str  # TODO: move to first message from system prompt
+    GIGA_AGENTS_MD: str  # TODO: move to first message from system prompt
     """The content of AGENTS.md."""
 
 

@@ -108,7 +108,7 @@ class Params(BaseModel):
 
 
 RG_VERSION = "15.0.0"
-RG_BASE_URL = "http://cdn.kimi.com/binaries/kimi-cli/rg"
+RG_BASE_URL = "http://cdn.giga.com/binaries/giga-cli/rg"
 _RG_DOWNLOAD_LOCK = asyncio.Lock()
 
 
@@ -169,7 +169,7 @@ async def _download_and_install_rg(bin_name: str) -> Path:
     destination = share_bin_dir / bin_name
 
     async with new_client_session() as session:
-        with tempfile.TemporaryDirectory(prefix="kimi-rg-") as tmpdir:
+        with tempfile.TemporaryDirectory(prefix="giga-rg-") as tmpdir:
             tar_path = Path(tmpdir) / filename
 
             try:

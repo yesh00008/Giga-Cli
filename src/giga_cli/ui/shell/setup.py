@@ -27,8 +27,8 @@ _PLATFORMS = [
     _Platform(
         id="giga-for-coding",
         name="Giga For Coding",
-        base_url="https://api.kimi.com/coding/v1",
-        search_url="https://api.kimi.com/coding/v1/search",
+        base_url="https://api.giga.com/coding/v1",
+        search_url="https://api.giga.com/coding/v1/search",
     ),
     _Platform(
         id="moonshot-cn",
@@ -47,7 +47,7 @@ _PLATFORMS = [
 
 @meta_command
 async def setup(app: "ShellApp", args: list[str]):
-    """Setup Kimi CLI"""
+    """Setup Giga CLI"""
     result = await _setup()
     if not result:
         # error message already printed
@@ -73,7 +73,7 @@ async def setup(app: "ShellApp", args: list[str]):
         )
 
     save_config(config)
-    console.print("[green]✓[/green] Kimi CLI has been setup! Reloading...")
+    console.print("[green]✓[/green] Giga CLI has been setup! Reloading...")
     await asyncio.sleep(1)
     console.clear()
 
