@@ -6,8 +6,8 @@ import pytest
 from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk
 
-from kimi_cli.tools.bash import Bash, Params
-from kimi_cli.tools.utils import DEFAULT_MAX_CHARS
+from giga_cli.tools.bash import Bash, Params
+from giga_cli.tools.utils import DEFAULT_MAX_CHARS
 
 
 @pytest.mark.asyncio
@@ -206,7 +206,7 @@ async def test_timeout_parameter_validation_bounds(bash_tool: Bash):
         Params(command="echo test", timeout=-1)
 
     # Test timeout > MAX_TIMEOUT (should fail validation)
-    from kimi_cli.tools.bash import MAX_TIMEOUT
+    from giga_cli.tools.bash import MAX_TIMEOUT
 
     with pytest.raises(ValueError, match="timeout"):
         Params(command="echo test", timeout=MAX_TIMEOUT + 1)

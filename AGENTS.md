@@ -1,8 +1,8 @@
-# Kimi CLI - AI Coding Agent
+# Giga CLI - AI Coding Agent
 
 ## Project Overview
 
-Kimi CLI is an interactive command-line interface agent specializing in software engineering tasks. It's built with Python and provides a modular architecture for AI-powered development assistance. The project uses a sophisticated agent system with customizable tools, multiple UI modes, and extensive configuration options.
+Giga CLI is an interactive command-line interface agent specializing in software engineering tasks. It's built with Python and provides a modular architecture for AI-powered development assistance. The project uses a sophisticated agent system with customizable tools, multiple UI modes, and extensive configuration options.
 
 ## Technology Stack
 
@@ -20,24 +20,24 @@ Kimi CLI is an interactive command-line interface agent specializing in software
 
 ### Core Components
 
-1. **Agent System** (`src/kimi_cli/agent.py`)
+1. **Agent System** (`src/giga_cli/agent.py`)
    - YAML-based agent specifications
    - System prompt templating with builtin arguments
    - Tool loading and dependency injection
    - Subagent support for task delegation
 
-2. **Soul Architecture** (`src/kimi_cli/soul/`)
-   - `KimiSoul`: Main agent execution engine
+2. **Soul Architecture** (`src/giga_cli/soul/`)
+   - `GigaSoul`: Main agent execution engine
    - `Context`: Session history management
    - `DenwaRenji`: Communication hub for tools
    - Event-driven architecture with retry mechanisms
 
-3. **UI Modes** (`src/kimi_cli/ui/`)
+3. **UI Modes** (`src/giga_cli/ui/`)
    - **Shell**: Interactive terminal interface (default)
    - **Print**: Non-interactive mode for scripting
    - **ACP**: Agent Client Protocol server mode
 
-4. **Tool System** (`src/kimi_cli/tools/`)
+4. **Tool System** (`src/giga_cli/tools/`)
    - Modular tool architecture with dependency injection
    - Built-in tools: bash, file operations, web search, task management
    - MCP (Model Context Protocol) integration for external tools
@@ -46,7 +46,7 @@ Kimi CLI is an interactive command-line interface agent specializing in software
 ### Key Directories
 
 ```
-src/kimi_cli/
+src/giga_cli/
 ├── agents/           # Default agent configurations
 ├── soul/            # Core agent execution logic
 ├── tools/           # Tool implementations
@@ -84,15 +84,15 @@ make test
 # or: uv run pytest tests -vv
 
 # Build standalone executable
-uv run pyinstaller kimi.spec
+uv run pyinstaller giga.spec
 ```
 
 ### Configuration
 
-Configuration file: `~/.kimi/config.json`
+Configuration file: `~/.giga/config.json`
 
 Default configuration includes:
-- LLM provider settings (Kimi API by default)
+- LLM provider settings (Giga API by default)
 - Model configurations with context size limits
 - Loop control parameters (max steps, retries)
 - Service configurations (Moonshot Search API)
@@ -164,17 +164,17 @@ Selected ruff rules:
 ### System Prompt Arguments
 
 Builtin variables available in system prompts:
-- `${KIMI_NOW}`: Current timestamp
-- `${KIMI_WORK_DIR}`: Working directory path
-- `${KIMI_WORK_DIR_LS}`: Directory listing output
-- `${KIMI_AGENTS_MD}`: Project AGENTS.md content
+- `${GIGA_NOW}`: Current timestamp
+- `${GIGA_WORK_DIR}`: Working directory path
+- `${GIGA_WORK_DIR_LS}`: Directory listing output
+- `${GIGA_AGENTS_MD}`: Project AGENTS.md content
 
 ## Deployment
 
-- **PyPI Package**: Distributed as `kimi-cli`
+- **PyPI Package**: Distributed as `giga-cli`
 - **Standalone Binary**: Built with PyInstaller
-- **Entry Point**: `kimi` command-line tool
-- **Configuration**: User-specific config in `~/.kimi/`
+- **Entry Point**: `giga` command-line tool
+- **Configuration**: User-specific config in `~/.giga/`
 
 ## Version History
 

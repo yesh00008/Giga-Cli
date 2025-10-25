@@ -6,7 +6,7 @@ import pytest
 from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk
 
-from kimi_cli.tools.web.fetch import FetchURL, Params
+from giga_cli.tools.web.fetch import FetchURL, Params
 
 
 @pytest.mark.asyncio

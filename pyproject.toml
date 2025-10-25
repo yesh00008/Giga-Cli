@@ -1,7 +1,7 @@
 [project]
-name = "kimi-cli"
+name = "giga-cli"
 version = "0.40"
-description = "Kimi CLI is your next CLI agent."
+description = "Giga CLI is your next CLI agent."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -39,11 +39,11 @@ requires = ["uv_build>=0.8.5,<0.9.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["kimi_cli"]
-source-exclude = ["tests/**/*", "src/kimi_cli/deps/**/*"]
+module-name = ["giga_cli"]
+source-exclude = ["tests/**/*", "src/giga_cli/deps/**/*"]
 
 [project.scripts]
-kimi = "kimi_cli:main"
+giga = "giga_cli:main"
 
 [tool.ruff]
 line-length = 100
@@ -60,7 +60,7 @@ select = [
 
 [tool.typos.files]
 extend-exclude = [
-    "kimi.spec",
+    "giga.spec",
     "pyinstaller.py",
 ]
 

@@ -6,7 +6,7 @@ import pytest
 from inline_snapshot import snapshot
 from kosong.tooling import ToolError, ToolOk
 
-from kimi_cli.tools.file.read import MAX_BYTES, MAX_LINE_LENGTH, MAX_LINES, Params, ReadFile
+from giga_cli.tools.file.read import MAX_BYTES, MAX_LINE_LENGTH, MAX_LINES, Params, ReadFile
 
 
 @pytest.fixture

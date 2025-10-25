@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from kimi_cli.utils.path import next_available_rotation
+from giga_cli.utils.path import next_available_rotation
 
 
 @pytest.mark.asyncio

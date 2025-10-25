@@ -6,7 +6,7 @@ import pytest
 from kosong.tooling import ToolError, ToolOk
 from pydantic import ValidationError
 
-from kimi_cli.tools.file.write import Params, WriteFile
+from giga_cli.tools.file.write import Params, WriteFile
 
 
 @pytest.mark.asyncio

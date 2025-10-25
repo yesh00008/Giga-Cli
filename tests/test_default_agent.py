@@ -3,7 +3,7 @@
 from inline_snapshot import snapshot
 from kosong.base.tool import Tool
 
-from kimi_cli.agent import DEFAULT_AGENT_FILE, AgentGlobals, load_agent
+from giga_cli.agent import DEFAULT_AGENT_FILE, AgentGlobals, load_agent
 
 
 def test_default_agent(agent_globals: AgentGlobals):

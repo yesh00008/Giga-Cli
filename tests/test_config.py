@@ -1,6 +1,6 @@
 from inline_snapshot import snapshot
 
-from kimi_cli.config import (
+from giga_cli.config import (
     Config,
     Services,
     get_default_config,

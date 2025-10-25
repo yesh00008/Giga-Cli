@@ -2,7 +2,7 @@
 
 from kosong.base.message import ImageURLPart, Message, TextPart
 
-from kimi_cli.utils.message import message_extract_text
+from giga_cli.utils.message import message_extract_text
 
 
 def test_extract_text_from_string_content():

@@ -1,6 +1,6 @@
 """Tests for ToolResultBuilder."""
 
-from kimi_cli.tools.utils import ToolResultBuilder
+from giga_cli.tools.utils import ToolResultBuilder
 
 
 def test_basic_functionality():

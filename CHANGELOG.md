@@ -123,7 +123,7 @@ Only write entries that are worth mentioning to users.
 
 ### Changed
 
-- Disable `SendDMail` tool in Kimi Koder agent
+- Disable `SendDMail` tool in Giga Koder agent
 
 ## [0.28] - 2025-10-13
 
@@ -156,10 +156,10 @@ Only write entries that are worth mentioning to users.
 
 ### Changed
 
-- Rename package name `ensoul` to `kimi-cli`
-- Rename `ENSOUL_*` builtin system prompt arguments to `KIMI_*`
+- Rename package name `ensoul` to `giga-cli`
+- Rename `ENSOUL_*` builtin system prompt arguments to `GIGA_*`
 - Further decouple `App` with `Soul`
-- Split `Soul` protocol and `KimiSoul` implementation for better modularity
+- Split `Soul` protocol and `GigaSoul` implementation for better modularity
 
 ## [0.24] - 2025-10-10
 
@@ -191,8 +191,8 @@ Only write entries that are worth mentioning to users.
 - Add `SearchWeb` tool with `services.moonshot_search` configuration. You need to configure it with `"services": {"moonshot_search": {"api_key": "your-search-api-key"}}` in your config file.
 - Add `FetchURL` tool
 - Add `Think` tool
-- Add `PatchFile` tool, not enabled in Kimi Koder agent
-- Enable `SendDMail` and `Task` tool in Kimi Koder agent with better tool prompts
+- Add `PatchFile` tool, not enabled in Giga Koder agent
+- Enable `SendDMail` and `Task` tool in Giga Koder agent with better tool prompts
 - Add `ENSOUL_NOW` builtin system prompt argument
 
 ### Changed
@@ -233,7 +233,7 @@ Only write entries that are worth mentioning to users.
 ### Fixed
 
 - Fix step count in error message when exceeded max steps
-- Fix history file assertion error in `kimi_run`
+- Fix history file assertion error in `giga_run`
 - Fix error handling in print mode and single command shell mode
 - Add retry for LLM API connection errors and timeout errors
 
@@ -245,7 +245,7 @@ Only write entries that are worth mentioning to users.
 
 ### Tools
 
-- Add `SendDMail` tool (disabled in Kimi Koder, can be enabled in custom agent)
+- Add `SendDMail` tool (disabled in Giga Koder, can be enabled in custom agent)
 
 ### SDK
 
@@ -343,4 +343,4 @@ Only write entries that are worth mentioning to users.
 - Support interrupting the agent loop
 - Support project-level `AGENTS.md`
 - Support custom agent defined with YAML
-- Support oneshot task via `kimi -c`
+- Support oneshot task via `giga -c`

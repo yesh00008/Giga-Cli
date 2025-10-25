@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from kimi_cli.tools.file.patch import Params, PatchFile, ToolError, ToolOk
+from giga_cli.tools.file.patch import Params, PatchFile, ToolError, ToolOk
 
 
 @pytest.mark.asyncio

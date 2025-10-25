@@ -1,11 +1,11 @@
-# Kimi CLI
+# Giga CLI
 
-[中文](https://www.kimi.com/coding/docs/kimi-cli.html)
+[中文](https://www.giga.com/coding/docs/giga-cli.html)
 
-Kimi CLI is a new CLI agent that can help you with your software development tasks and terminal operations.
+Giga CLI is a new CLI agent that can help you with your software development tasks and terminal operations.
 
 > [!IMPORTANT]
-> Kimi CLI is currently in technical preview.
+> Giga CLI is currently in technical preview.
 
 ## Key features
 
@@ -20,79 +20,79 @@ Kimi CLI is a new CLI agent that can help you with your software development tas
 ## Installation
 
 > [!IMPORTANT]
-> Kimi CLI currently only supports macOS and Linux. Windows support is coming soon.
+> Giga CLI currently only supports macOS and Linux. Windows support is coming soon.
 
-Kimi CLI is published as a Python package on PyPI. We highly recommend installing it with [uv](https://docs.astral.sh/uv/). If you have not installed uv yet, please follow the instructions [here](https://docs.astral.sh/uv/getting-started/installation/) to install it first.
+Giga CLI is published as a Python package on PyPI. We highly recommend installing it with [uv](https://docs.astral.sh/uv/). If you have not installed uv yet, please follow the instructions [here](https://docs.astral.sh/uv/getting-started/installation/) to install it first.
 
-Once uv is installed, you can install Kimi CLI with:
+Once uv is installed, you can install Giga CLI with:
 
 ```sh
-uv tool install --python 3.13 kimi-cli
+uv tool install --python 3.13 giga-cli
 ```
 
-Run `kimi --help` to check if Kimi CLI is installed successfully.
+Run `giga --help` to check if Giga CLI is installed successfully.
 
 > [!IMPORTANT]
-> Due to the security checks on macOS, the first time you run `kimi` command may take 10 seconds or more depending on your system environment.
+> Due to the security checks on macOS, the first time you run `giga` command may take 10 seconds or more depending on your system environment.
 
 ## Upgrading
 
-Upgrade Kimi CLI to the latest version with:
+Upgrade Giga CLI to the latest version with:
 
 ```sh
-uv tool upgrade kimi-cli --no-cache
+uv tool upgrade giga-cli --no-cache
 ```
 
 ## Usage
 
-Run `kimi` command in the directory you want to work on, then send `/setup` to setup Kimi CLI:
+Run `giga` command in the directory you want to work on, then send `/setup` to setup Giga CLI:
 
 ![](./docs/images/setup.png)
 
-After setup, Kimi CLI will be ready to use. You can send `/help` to get more information.
+After setup, Giga CLI will be ready to use. You can send `/help` to get more information.
 
 ## Features
 
 ### Shell mode
 
-Kimi CLI is not only a coding agent, but also a shell. You can switch the mode by pressing `Ctrl-K`. In shell mode, you can directly run shell commands without leaving Kimi CLI.
+Giga CLI is not only a coding agent, but also a shell. You can switch the mode by pressing `Ctrl-K`. In shell mode, you can directly run shell commands without leaving Giga CLI.
 
 > [!NOTE]
 > Built-in shell commands like `cd` are not supported yet.
 
 ### Zsh integration
 
-You can use Kimi CLI together with Zsh, to empower your shell experience with AI agent capabilities.
+You can use Giga CLI together with Zsh, to empower your shell experience with AI agent capabilities.
 
-Install the [zsh-kimi-cli](https://github.com/MoonshotAI/zsh-kimi-cli) plugin via:
+Install the [zsh-giga-cli](https://github.com/MoonshotAI/zsh-giga-cli) plugin via:
 
 ```sh
-git clone https://github.com/MoonshotAI/zsh-kimi-cli.git \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/kimi-cli
+git clone https://github.com/MoonshotAI/zsh-giga-cli.git \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/giga-cli
 ```
 
 > [!NOTE]
 > If you are using a plugin manager other than Oh My Zsh, you may need to refer to the plugin's README for installation instructions.
 
-Then add `kimi-cli` to your Zsh plugin list in `~/.zshrc`:
+Then add `giga-cli` to your Zsh plugin list in `~/.zshrc`:
 
 ```sh
-plugins=(... kimi-cli)
+plugins=(... giga-cli)
 ```
 
 After restarting Zsh, you can switch to agent mode by pressing `Ctrl-K`.
 
 ### ACP support
 
-Kimi CLI supports [Agent Client Protocol] out of the box. You can use it together with any ACP-compatible editor or IDE.
+Giga CLI supports [Agent Client Protocol] out of the box. You can use it together with any ACP-compatible editor or IDE.
 
-For example, to use Kimi CLI with [Zed](https://zed.dev/), add the following configuration to your `~/.config/zed/settings.json`:
+For example, to use Giga CLI with [Zed](https://zed.dev/), add the following configuration to your `~/.config/zed/settings.json`:
 
 ```json
 {
   "agent_servers": {
-    "Kimi CLI": {
-      "command": "kimi",
+    "Giga CLI": {
+      "command": "giga",
       "args": ["--acp"],
       "env": {}
     }
@@ -100,11 +100,11 @@ For example, to use Kimi CLI with [Zed](https://zed.dev/), add the following con
 }
 ```
 
-Then you can create Kimi CLI threads in Zed's agent panel.
+Then you can create Giga CLI threads in Zed's agent panel.
 
 ### Using MCP tools
 
-Kimi CLI supports the well-established MCP config convention. For example:
+Giga CLI supports the well-established MCP config convention. For example:
 
 ```json
 {
@@ -123,8 +123,8 @@ Kimi CLI supports the well-established MCP config convention. For example:
 }
 ```
 
-Run `kimi` with `--mcp-config-file` option to connect to the specified MCP servers:
+Run `giga` with `--mcp-config-file` option to connect to the specified MCP servers:
 
 ```sh
-kimi --mcp-config-file /path/to/mcp.json
+giga --mcp-config-file /path/to/mcp.json
 ```

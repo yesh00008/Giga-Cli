@@ -5,7 +5,7 @@ from pathlib import Path
 from prompt_toolkit.completion import CompleteEvent
 from prompt_toolkit.document import Document
 
-from kimi_cli.ui.shell.prompt import FileMentionCompleter
+from giga_cli.ui.shell.prompt import FileMentionCompleter
 
 
 def _completion_texts(completer: FileMentionCompleter, text: str) -> list[str]:
@@ -51,7 +51,7 @@ def test_completed_file_short_circuits_completions(tmp_path: Path):
     agents = tmp_path / "AGENTS.md"
     agents.write_text("# Agents\n")
 
-    nested_dir = tmp_path / "src" / "kimi_cli" / "agents"
+    nested_dir = tmp_path / "src" / "giga_cli" / "agents"
     nested_dir.mkdir(parents=True)
     (nested_dir / "README.md").write_text("nested\n")
 

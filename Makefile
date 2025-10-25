@@ -30,6 +30,6 @@ test: ## Run the test suite with pytest.
 
 .PHONY: build
 build: ## Build the standalone executable with PyInstaller.
-	uv run pyinstaller kimi.spec
+	uv run pyinstaller giga.spec
 
-include src/kimi_cli/deps/Makefile
+include src/giga_cli/deps/Makefile

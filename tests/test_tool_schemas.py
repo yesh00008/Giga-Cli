@@ -2,19 +2,19 @@
 
 from inline_snapshot import snapshot
 
-from kimi_cli.tools.bash import Bash
-from kimi_cli.tools.dmail import SendDMail
-from kimi_cli.tools.file.glob import Glob
-from kimi_cli.tools.file.grep import Grep
-from kimi_cli.tools.file.patch import PatchFile
-from kimi_cli.tools.file.read import ReadFile
-from kimi_cli.tools.file.replace import StrReplaceFile
-from kimi_cli.tools.file.write import WriteFile
-from kimi_cli.tools.task import Task
-from kimi_cli.tools.think import Think
-from kimi_cli.tools.todo import SetTodoList
-from kimi_cli.tools.web.fetch import FetchURL
-from kimi_cli.tools.web.search import SearchWeb
+from giga_cli.tools.bash import Bash
+from giga_cli.tools.dmail import SendDMail
+from giga_cli.tools.file.glob import Glob
+from giga_cli.tools.file.grep import Grep
+from giga_cli.tools.file.patch import PatchFile
+from giga_cli.tools.file.read import ReadFile
+from giga_cli.tools.file.replace import StrReplaceFile
+from giga_cli.tools.file.write import WriteFile
+from giga_cli.tools.task import Task
+from giga_cli.tools.think import Think
+from giga_cli.tools.todo import SetTodoList
+from giga_cli.tools.web.fetch import FetchURL
+from giga_cli.tools.web.search import SearchWeb
 
 
 def test_task_params_schema(task_tool: Task):

@@ -8,31 +8,31 @@ from pathlib import Path
 import pytest
 from kosong.chat_provider import MockChatProvider
 
-from kimi_cli.agent import (
+from giga_cli.agent import (
     DEFAULT_AGENT_FILE,
     AgentGlobals,
     AgentSpec,
     BuiltinSystemPromptArgs,
     _load_agent_spec,
 )
-from kimi_cli.config import Config, get_default_config
-from kimi_cli.llm import LLM
-from kimi_cli.metadata import Session, WorkDirMeta
-from kimi_cli.soul.approval import Approval
-from kimi_cli.soul.denwarenji import DenwaRenji
-from kimi_cli.tools.bash import Bash
-from kimi_cli.tools.dmail import SendDMail
-from kimi_cli.tools.file.glob import Glob
-from kimi_cli.tools.file.grep import Grep
-from kimi_cli.tools.file.patch import PatchFile
-from kimi_cli.tools.file.read import ReadFile
-from kimi_cli.tools.file.replace import StrReplaceFile
-from kimi_cli.tools.file.write import WriteFile
-from kimi_cli.tools.task import Task
-from kimi_cli.tools.think import Think
-from kimi_cli.tools.todo import SetTodoList
-from kimi_cli.tools.web.fetch import FetchURL
-from kimi_cli.tools.web.search import SearchWeb
+from giga_cli.config import Config, get_default_config
+from giga_cli.llm import LLM
+from giga_cli.metadata import Session, WorkDirMeta
+from giga_cli.soul.approval import Approval
+from giga_cli.soul.denwarenji import DenwaRenji
+from giga_cli.tools.bash import Bash
+from giga_cli.tools.dmail import SendDMail
+from giga_cli.tools.file.glob import Glob
+from giga_cli.tools.file.grep import Grep
+from giga_cli.tools.file.patch import PatchFile
+from giga_cli.tools.file.read import ReadFile
+from giga_cli.tools.file.replace import StrReplaceFile
+from giga_cli.tools.file.write import WriteFile
+from giga_cli.tools.task import Task
+from giga_cli.tools.think import Think
+from giga_cli.tools.todo import SetTodoList
+from giga_cli.tools.web.fetch import FetchURL
+from giga_cli.tools.web.search import SearchWeb
 
 
 @pytest.fixture
@@ -125,7 +125,7 @@ def tool_call_context(tool_name: str) -> Generator[None]:
     """Create a tool call context."""
     from kosong.base.message import ToolCall
 
-    from kimi_cli.soul.toolset import current_tool_call
+    from giga_cli.soul.toolset import current_tool_call
 
     token = current_tool_call.set(
         ToolCall(id="test", function=ToolCall.FunctionBody(name=tool_name, arguments=None))

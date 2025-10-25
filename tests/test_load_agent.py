@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from inline_snapshot import snapshot
 
-from kimi_cli.agent import (
+from giga_cli.agent import (
     DEFAULT_AGENT_FILE,
     AgentGlobals,
     AgentSpec,
@@ -19,11 +19,11 @@ from kimi_cli.agent import (
     load_agent,
     load_agents_md,
 )
-from kimi_cli.config import Config
-from kimi_cli.metadata import Session
-from kimi_cli.soul.approval import Approval
-from kimi_cli.soul.denwarenji import DenwaRenji
-from kimi_cli.soul.toolset import CustomToolset
+from giga_cli.config import Config
+from giga_cli.metadata import Session
+from giga_cli.soul.approval import Approval
+from giga_cli.soul.denwarenji import DenwaRenji
+from giga_cli.soul.toolset import CustomToolset
 
 
 def test_load_agent_basic(agent_file: Path, agent_globals: AgentGlobals):
@@ -86,8 +86,8 @@ agent:
   system_prompt_args:
     CUSTOM_ARG: "custom_value"
   exclude_tools:
-    - "kimi_cli.tools.web:SearchWeb"
-    - "kimi_cli.tools.web:FetchURL"
+    - "giga_cli.tools.web:SearchWeb"
+    - "giga_cli.tools.web:FetchURL"
 """)
 
         spec = _load_agent_spec(extending_agent)
@@ -99,21 +99,21 @@ agent:
         )
         assert spec.tools == snapshot(
             [
-                "kimi_cli.tools.task:Task",
-                "kimi_cli.tools.think:Think",
-                "kimi_cli.tools.todo:SetTodoList",
-                "kimi_cli.tools.bash:Bash",
-                "kimi_cli.tools.file:ReadFile",
-                "kimi_cli.tools.file:Glob",
-                "kimi_cli.tools.file:Grep",
-                "kimi_cli.tools.file:WriteFile",
-                "kimi_cli.tools.file:StrReplaceFile",
-                "kimi_cli.tools.web:SearchWeb",
-                "kimi_cli.tools.web:FetchURL",
+                "giga_cli.tools.task:Task",
+                "giga_cli.tools.think:Think",
+                "giga_cli.tools.todo:SetTodoList",
+                "giga_cli.tools.bash:Bash",
+                "giga_cli.tools.file:ReadFile",
+                "giga_cli.tools.file:Glob",
+                "giga_cli.tools.file:Grep",
+                "giga_cli.tools.file:WriteFile",
+                "giga_cli.tools.file:StrReplaceFile",
+                "giga_cli.tools.web:SearchWeb",
+                "giga_cli.tools.web:FetchURL",
             ]
         )
         assert spec.exclude_tools == snapshot(
-            ["kimi_cli.tools.web:SearchWeb", "kimi_cli.tools.web:FetchURL"]
+            ["giga_cli.tools.web:SearchWeb", "giga_cli.tools.web:FetchURL"]
         )
         assert spec.subagents is not None
         assert "koder" in spec.subagents
@@ -125,13 +125,13 @@ def test_load_system_prompt(system_prompt_file: Path, builtin_args: BuiltinSyste
 
     assert "Test system prompt with " in prompt
     assert "1970-01-01" in prompt  # Should contain the actual timestamp
-    assert builtin_args.KIMI_NOW in prompt
+    assert builtin_args.GIGA_NOW in prompt
     assert "test_value" in prompt
 
 
 def test_load_tools_valid(agent_globals: AgentGlobals):
     """Test loading valid tools."""
-    tool_paths = ["kimi_cli.tools.think:Think", "kimi_cli.tools.bash:Bash"]
+    tool_paths = ["giga_cli.tools.think:Think", "giga_cli.tools.bash:Bash"]
     toolset = CustomToolset()
     bad_tools = _load_tools(
         toolset,
@@ -152,7 +152,7 @@ def test_load_tools_valid(agent_globals: AgentGlobals):
 
 def test_load_tools_invalid(agent_globals: AgentGlobals):
     """Test loading with invalid tool paths."""
-    tool_paths = ["kimi_cli.tools.nonexistent:Tool", "kimi_cli.tools.think:Think"]
+    tool_paths = ["giga_cli.tools.nonexistent:Tool", "giga_cli.tools.think:Think"]
     toolset = CustomToolset()
     bad_tools = _load_tools(
         toolset,
@@ -168,7 +168,7 @@ def test_load_tools_invalid(agent_globals: AgentGlobals):
     )
 
     assert len(bad_tools) == 1
-    assert "kimi_cli.tools.nonexistent:Tool" in bad_tools
+    assert "giga_cli.tools.nonexistent:Tool" in bad_tools
 
 
 def test_load_agents_md_found(temp_work_dir: Path):
@@ -215,7 +215,7 @@ version: 2
 agent:
   name: "Test Agent"
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.think:Think"]
+  tools: ["giga_cli.tools.think:Think"]
 """)
 
         with pytest.raises(ValueError, match="Unsupported agent spec version: 2"):
@@ -249,7 +249,7 @@ version: 1
 agent:
   name: "Test Agent"
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.think:Think"]
+  tools: ["giga_cli.tools.think:Think"]
 """)
 
         yield agent_yaml
@@ -271,7 +271,7 @@ def agent_file_no_name() -> Generator[Path, Any, Any]:
 version: 1
 agent:
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.think:Think"]
+  tools: ["giga_cli.tools.think:Think"]
 """)
 
         yield agent_yaml
@@ -289,7 +289,7 @@ def agent_file_no_prompt() -> Generator[Path, Any, Any]:
 version: 1
 agent:
   name: "Test Agent"
-  tools: ["kimi_cli.tools.think:Think"]
+  tools: ["giga_cli.tools.think:Think"]
 """)
 
         yield agent_yaml
@@ -334,8 +334,8 @@ version: 1
 agent:
   name: "Test Agent"
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.think:Think", "kimi_cli.tools.bash:Bash"]
-  exclude_tools: ["kimi_cli.tools.bash:Bash"]
+  tools: ["giga_cli.tools.think:Think", "giga_cli.tools.bash:Bash"]
+  exclude_tools: ["giga_cli.tools.bash:Bash"]
 """)
 
         yield agent_yaml
@@ -358,7 +358,7 @@ version: 1
 agent:
   name: "Test Agent"
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.nonexistent:Tool"]
+  tools: ["giga_cli.tools.nonexistent:Tool"]
 """)
 
         yield agent_yaml
@@ -377,7 +377,7 @@ version: 1
 agent:
   name: "Base Agent"
   system_prompt_path: ./system.md
-  tools: ["kimi_cli.tools.think:Think"]
+  tools: ["giga_cli.tools.think:Think"]
 """)
 
         # Create system.md
@@ -405,6 +405,6 @@ def system_prompt_file() -> Generator[Path, Any, Any]:
         tmpdir = Path(tmpdir)
 
         system_md = tmpdir / "system.md"
-        system_md.write_text("Test system prompt with ${KIMI_NOW} and ${CUSTOM_ARG}")
+        system_md.write_text("Test system prompt with ${GIGA_NOW} and ${CUSTOM_ARG}")
 
         yield system_md

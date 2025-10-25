@@ -4,7 +4,7 @@ from inline_snapshot import snapshot
 
 
 def test_pyinstaller_datas():
-    from kimi_cli.utils.pyinstaller import datas
+    from giga_cli.utils.pyinstaller import datas
 
     project_root = Path(__file__).parent.parent
     datas = [(str(Path(path).relative_to(project_root)), dst) for path, dst in datas]
@@ -44,101 +44,101 @@ def test_pyinstaller_datas():
                 "fastmcp/../fastmcp-2.12.5.dist-info/licenses",
             ),
             (
-                "src/kimi_cli/CHANGELOG.md",
-                "kimi_cli",
+                "src/giga_cli/CHANGELOG.md",
+                "giga_cli",
             ),
-            ("src/kimi_cli/agents/koder/README.md", "kimi_cli/agents/koder"),
+            ("src/giga_cli/agents/koder/README.md", "giga_cli/agents/koder"),
             (
-                "src/kimi_cli/agents/koder/agent.yaml",
-                "kimi_cli/agents/koder",
-            ),
-            (
-                "src/kimi_cli/agents/koder/sub.yaml",
-                "kimi_cli/agents/koder",
-            ),
-            ("src/kimi_cli/agents/koder/system.md", "kimi_cli/agents/koder"),
-            ("src/kimi_cli/deps/bin/rg", "kimi_cli/deps/bin"),
-            ("src/kimi_cli/prompts/compact.md", "kimi_cli/prompts"),
-            ("src/kimi_cli/prompts/init.md", "kimi_cli/prompts"),
-            (
-                "src/kimi_cli/tools/bash/bash.md",
-                "kimi_cli/tools/bash",
+                "src/giga_cli/agents/koder/agent.yaml",
+                "giga_cli/agents/koder",
             ),
             (
-                "src/kimi_cli/tools/dmail/dmail.md",
-                "kimi_cli/tools/dmail",
+                "src/giga_cli/agents/koder/sub.yaml",
+                "giga_cli/agents/koder",
+            ),
+            ("src/giga_cli/agents/koder/system.md", "giga_cli/agents/koder"),
+            ("src/giga_cli/deps/bin/rg", "giga_cli/deps/bin"),
+            ("src/giga_cli/prompts/compact.md", "giga_cli/prompts"),
+            ("src/giga_cli/prompts/init.md", "giga_cli/prompts"),
+            (
+                "src/giga_cli/tools/bash/bash.md",
+                "giga_cli/tools/bash",
             ),
             (
-                "src/kimi_cli/tools/file/glob.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/dmail/dmail.md",
+                "giga_cli/tools/dmail",
             ),
             (
-                "src/kimi_cli/tools/file/grep.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/file/glob.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/file/patch.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/file/grep.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/file/read.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/file/patch.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/file/replace.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/file/read.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/file/write.md",
-                "kimi_cli/tools/file",
+                "src/giga_cli/tools/file/replace.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/task/task.md",
-                "kimi_cli/tools/task",
+                "src/giga_cli/tools/file/write.md",
+                "giga_cli/tools/file",
             ),
             (
-                "src/kimi_cli/tools/think/think.md",
-                "kimi_cli/tools/think",
+                "src/giga_cli/tools/task/task.md",
+                "giga_cli/tools/task",
             ),
             (
-                "src/kimi_cli/tools/todo/set_todo_list.md",
-                "kimi_cli/tools/todo",
+                "src/giga_cli/tools/think/think.md",
+                "giga_cli/tools/think",
             ),
             (
-                "src/kimi_cli/tools/web/fetch.md",
-                "kimi_cli/tools/web",
+                "src/giga_cli/tools/todo/set_todo_list.md",
+                "giga_cli/tools/todo",
             ),
             (
-                "src/kimi_cli/tools/web/search.md",
-                "kimi_cli/tools/web",
+                "src/giga_cli/tools/web/fetch.md",
+                "giga_cli/tools/web",
+            ),
+            (
+                "src/giga_cli/tools/web/search.md",
+                "giga_cli/tools/web",
             ),
         ]
     )
 
 
 def test_pyinstaller_hiddenimports():
-    from kimi_cli.utils.pyinstaller import hiddenimports
+    from giga_cli.utils.pyinstaller import hiddenimports
 
     assert sorted(hiddenimports) == snapshot(
         [
-            "kimi_cli.tools",
-            "kimi_cli.tools.bash",
-            "kimi_cli.tools.dmail",
-            "kimi_cli.tools.file",
-            "kimi_cli.tools.file.glob",
-            "kimi_cli.tools.file.grep",
-            "kimi_cli.tools.file.patch",
-            "kimi_cli.tools.file.read",
-            "kimi_cli.tools.file.replace",
-            "kimi_cli.tools.file.write",
-            "kimi_cli.tools.mcp",
-            "kimi_cli.tools.task",
-            "kimi_cli.tools.test",
-            "kimi_cli.tools.think",
-            "kimi_cli.tools.todo",
-            "kimi_cli.tools.utils",
-            "kimi_cli.tools.web",
-            "kimi_cli.tools.web.fetch",
-            "kimi_cli.tools.web.search",
+            "giga_cli.tools",
+            "giga_cli.tools.bash",
+            "giga_cli.tools.dmail",
+            "giga_cli.tools.file",
+            "giga_cli.tools.file.glob",
+            "giga_cli.tools.file.grep",
+            "giga_cli.tools.file.patch",
+            "giga_cli.tools.file.read",
+            "giga_cli.tools.file.replace",
+            "giga_cli.tools.file.write",
+            "giga_cli.tools.mcp",
+            "giga_cli.tools.task",
+            "giga_cli.tools.test",
+            "giga_cli.tools.think",
+            "giga_cli.tools.todo",
+            "giga_cli.tools.utils",
+            "giga_cli.tools.web",
+            "giga_cli.tools.web.fetch",
+            "giga_cli.tools.web.search",
         ]
     )
